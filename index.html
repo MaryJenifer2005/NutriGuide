@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGuide | Food Recommendation System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f8f2;
+  color: #26372d;
+}
+
+header {
+  background: linear-gradient(120deg,#075e43,#16a477);
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo span { color: #d7ff9c; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 65px 7%;
+  background: linear-gradient(120deg,#d9f9e9,#f1ffda);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,5vw,53px);
+  line-height: 1.2;
+  color: #075e43;
+}
+
+.hero p {
+  margin: 18px 0;
+  color: #526b5c;
+  line-height: 1.8;
+}
+
+.hero img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+.btn {
+  background: #087d58;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { background: #045b40; }
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 45px auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: #075e43;
+  font-size: 28px;
+}
+
+.section-title p {
+  color: #718076;
+  margin-top: 8px;
+}
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 16px;
+}
+
+.goal {
+  border: 2px solid transparent;
+  background: white;
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 5px 18px #173c2710;
+  font-family: inherit;
+}
+
+.goal:hover, .goal.active {
+  border-color: #15976b;
+  background: #e7fff1;
+  transform: translateY(-3px);
+}
+
+.goal .emoji { font-size: 35px; }
+
+.goal h3 {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#results {
+  display: none;
+  margin-top: 40px;
+}
+
+.result-heading {
+  background: linear-gradient(120deg,#087b56,#20b987);
+  color: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.result-heading p {
+  font-size: 13px;
+  margin-top: 7px;
+  opacity: .9;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #173c2710;
+  border-top: 4px solid #23a978;
+}
+
+.card h3 {
+  color: #087b56;
+  margin-bottom: 15px;
+}
+
+.item {
+  background: #f4faf5;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.item strong { display: block; margin-bottom: 4px; }
+
+.item small {
+  color: #718076;
+  line-height: 1.6;
+}
+
+.search-box {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6e5d9;
+  border-radius: 12px;
+  font-family: inherit;
+  margin: 15px 0;
+  outline-color: #15976b;
+}
+
+.daily {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.daily h3 { color: #087b56; margin-bottom: 15px; }
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 13px;
+}
+
+.daily-item {
+  background: #eff9f1;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.tip {
+  background: #fff7dc;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #6c796f;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  background: #064d38;
+  color: white;
+  padding: 30px 15px;
+  margin-top: 60px;
+  font-size: 13px;
+}
+
+footer p { margin: 6px; }
+
+@media(max-width:700px) {
+  .hero { grid-template-columns: 1fr; padding: 45px 7%; }
+  nav { display: none; }
+  .container { width: 92%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🥗 Nutri<span>Guide</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#goals">Explore</a>
+    <a href="#results">Recommendations</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Discover Better Nutrition Every Day! 🌿</h1>
+    <p>
+      Find healthy food, refreshing drinks and nutritious fruits.
+      Explore recommendations based on your everyday nutrition goals.
+    </p>
+    <button class="btn" onclick="document.getElementById('goals').scrollIntoView({behavior:'smooth'})">
+      Explore Recommendations →
+    </button>
+  </div>
+  <img
+    src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900"
+    alt="Healthy food and vegetables">
+</section>
+
+<main class="container" id="goals">
+
+  <div class="section-title">
+    <h2>✨ Choose Your Nutrition Goal</h2>
+    <p>Select a category to explore suitable food and drink ideas.</p>
+  </div>
+
+  <div class="goal-grid" id="goalGrid"></div>
+
+  <section id="results">
+    <div class="result-heading">
+      <h2 id="resultTitle"></h2>
+      <p id="resultDescription"></p>
+    </div>
+
+    <input
+      class="search-box"
+      id="search"
+      type="search"
+      placeholder="🔍 Search food, fruits or drinks..."
+      oninput="renderCards()">
+
+    <div class="cards" id="cards"></div>
+
+    <div class="daily">
+      <h3>🍽️ Everyday Meal Inspiration</h3>
+      <div class="daily-grid" id="dailyGrid"></div>
+    </div>
+
+    <div class="tip">
+      <strong>💡 Nutrition Tip</strong>
+      <p id="tip"></p>
+    </div>
+
+    <p class="disclaimer">
+      These are general educational food suggestions, not personalized
+      medical or dietary prescriptions. Individual nutritional needs vary.
+      No food guarantees weight changes, skin appearance or hair growth.
+      Consult a qualified healthcare professional for individual dietary
+      concerns, allergies or medical conditions.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>🥗 NutriGuide</strong></p>
+  <p>Eat Smart • Live Healthy • Feel Good</p>
+  <p>© 2026 NutriGuide | Nutrition Recommendation System</p>
+</footer>
+
+<script>
+
+const database = {
+
+ balanced: {
+  title: "🌿 Balanced Everyday Nutrition",
+  description: "Explore a variety of nutritious foods for everyday wellbeing.",
+  foods: [
+   ["🥚 Eggs","Protein, vitamin B12 and choline."],
+   ["🥣 Oats","Fibre and complex carbohydrates."],
+   ["🥬 Spinach","Folate, iron and vitamin K."],
+   ["🥜 Almonds","Healthy fats, vitamin E and fibre."],
+   ["🫘 Dal","Plant protein and fibre."]
+  ],
+  fruits: [
+   ["🍎 Apple","Fibre and vitamin C."],
+   ["🍌 Banana","Potassium and carbohydrates."],
+   ["🍊 Orange","Vitamin C and folate."],
+   ["🍇 Grapes","Water and plant compounds."]
+  ],
+  drinks: [
+   ["💧 Water","Supports hydration."],
+   ["🥛 Milk","Protein and calcium."],
+   ["🥥 Coconut water","Provides fluid and electrolytes."],
+   ["🍋 Lemon water","A refreshing hydration option."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Idli, sambar and fruit."],
+   ["☀️ Lunch","Rice, dal, vegetables and curd."],
+   ["🌇 Snack","Fruit and a handful of nuts."],
+   ["🌙 Dinner","Chapati, vegetable curry and dal."]
+  ],
+  tip:"Include different food groups throughout the day. Enjoy variety rather than relying on a single food."
+ },
+
+ skin: {
+  title: "✨ Skin Health Nutrition Support",
+  description: "Explore foods containing nutrients involved in normal skin health.",
+  foods: [
+   ["🥕 Carrots","Beta-carotene, which the body can convert to vitamin A."],
+   ["🥬 Spinach","Folate and vitamin C."],
+   ["🥜 Almonds","Vitamin E and healthy fats."],
+   ["🐟 Fish","Protein and omega-3 fatty acids."],
+   ["🥑 Avocado","Vitamin E and unsaturated fats."]
+  ],
+  fruits: [
+   ["🍊 Orange","Vitamin C for normal collagen formation."],
+   ["🥝 Kiwi","Vitamin C."],
+   ["🍓 Strawberries","Vitamin C and fibre."],
+   ["🍉 Watermelon","Water and vitamin C."]
+  ],
+  drinks: [
+   ["💧 Water","Supports normal hydration."],
+   ["🥛 Milk","Protein and nutrients."],
+   ["🍋 Lemon water","A refreshing drink."],
+   ["🥥 Coconut water","A hydrating option."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Oats, milk and strawberries."],
+   ["☀️ Lunch","Rice, spinach dal and vegetables."],
+   ["🌇 Snack","Orange and almonds."],
+   ["🌙 Dinner","Chapati, vegetable curry and curd."]
+  ],
+  tip:"Vitamin C, vitamin E, protein and other nutrients contribute to normal body functions, including skin health. Food alone cannot guarantee a particular skin appearance."
+ },
+
+ hair: {
+  title: "💚 Hair Health Nutrition Support",
+  description: "Explore foods containing nutrients needed for normal hair health.",
+  foods: [
+   ["🥚 Eggs","Protein and biotin."],
+   ["🫘 Lentils","Plant protein, iron and folate."],
+   ["🥬 Spinach","Iron and folate."],
+   ["🥜 Pumpkin seeds","Zinc and healthy fats."],
+   ["🥛 Milk","Protein and vitamin B12."]
+  ],
+  fruits: [
+   ["🍊 Orange","Vitamin C."],
+   ["🍓 Strawberries","Vitamin C."],
+   ["🥭 Mango","Beta-carotene."],
+   ["🍈 Guava","Vitamin C and fibre."]
+  ],
+  drinks: [
+   ["💧 Water","Supports hydration."],
+   ["🥛 Milk","Protein and calcium."],
+   ["🥣 Unsweetened lassi","A refreshing dairy option."],
+   ["🥥 Coconut water","Provides fluids."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Eggs, whole-grain toast and fruit."],
+   ["☀️ Lunch","Rice, dal and leafy vegetables."],
+   ["🌇 Snack","Pumpkin seeds and fruit."],
+   ["🌙 Dinner","Chapati, beans and vegetable curry."]
+  ],
+  tip:"Protein, iron, zinc and other nutrients are important for normal hair health. Hair concerns can have many causes, so persistent changes should be discussed with a healthcare professional."
+ },
+
+ energy: {
+  title: "⚡ Everyday Energy & Active Lifestyle",
+  description: "Discover nutritious foods to support an active everyday routine.",
+  foods: [
+   ["🍌 Bananas","Carbohydrates and potassium."],
+   ["🥣 Oats","Fibre and slow-digesting carbohydrates."],
+   ["🥚 Eggs","Protein and vitamin B12."],
+   ["🍚 Brown rice","Carbohydrates and fibre."],
+   ["🥜 Peanuts","Protein and healthy fats."]
+  ],
+  fruits: [
+   ["🍌 Banana","Convenient source of carbohydrates."],
+   ["🍎 Apple","Fibre and carbohydrates."],
+   ["🍇 Grapes","Water and natural carbohydrates."],
+   ["🥭 Mango","Carbohydrates and vitamin A precursors."]
+  ],
+  drinks: [
+   ["💧 Water","Hydration throughout the day."],
+   ["🥛 Milk","Protein and carbohydrates."],
+   ["🥥 Coconut water","Fluid and electrolytes."],
+   ["🍌 Banana smoothie","Milk and fruit combined."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Oats, milk and banana."],
+   ["☀️ Lunch","Rice, dal and vegetables."],
+   ["🌇 Snack","Peanuts and fruit."],
+   ["🌙 Dinner","Chapati, paneer and vegetables."]
+  ],
+  tip:"Regular meals containing carbohydrates, protein and healthy fats help provide energy and support everyday activities."
+ },
+
+ digestive: {
+  title: "🌱 Digestive Health Support",
+  description: "Explore fibre-rich foods and hydration ideas for digestive wellbeing.",
+  foods: [
+   ["🥣 Oats","Soluble fibre."],
+   ["🫘 Beans","Fibre and plant protein."],
+   ["🥬 Vegetables","Different types of dietary fibre."],
+   ["🥛 Curd","Contains live cultures when made with suitable cultures."],
+   ["🌾 Whole grains","Dietary fibre."]
+  ],
+  fruits: [
+   ["🍎 Apple","Contains soluble fibre."],
+   ["🍐 Pear","Dietary fibre."],
+   ["🥝 Kiwi","Fibre and vitamin C."],
+   ["🍌 Banana","Fibre and carbohydrates."]
+  ],
+  drinks: [
+   ["💧 Water","Supports normal digestion."],
+   ["🥛 Buttermilk","A refreshing dairy drink."],
+   ["🌿 Ginger infusion","A caffeine-free drink option."],
+   ["🍋 Lemon water","Adds flavour to water."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Oats and banana."],
+   ["☀️ Lunch","Rice, dal and vegetables."],
+   ["🌇 Snack","Pear and curd."],
+   ["🌙 Dinner","Chapati and vegetable curry."]
+  ],
+  tip:"Increase fibre gradually and drink enough fluids. Fibre needs vary between individuals."
+ },
+
+ wellbeing: {
+  title: "🌸 General Nutritional Wellbeing",
+  description: "Discover a wide variety of nutrient-rich everyday foods.",
+  foods: [
+   ["🥚 Eggs","Protein and B vitamins."],
+   ["🥦 Broccoli","Vitamin C, vitamin K and fibre."],
+   ["🫘 Chickpeas","Plant protein and fibre."],
+   ["🥜 Walnuts","Unsaturated fats."],
+   ["🐟 Fish","Protein and omega-3 fats."]
+  ],
+  fruits: [
+   ["🍊 Orange","Vitamin C."],
+   ["🍎 Apple","Fibre."],
+   ["🍉 Watermelon","Water."],
+   ["🥭 Mango","Vitamin A precursors and vitamin C."]
+  ],
+  drinks: [
+   ["💧 Water","Daily hydration."],
+   ["🥛 Milk","Protein and calcium."],
+   ["🍵 Unsweetened tea","A drink option."],
+   ["🥥 Coconut water","Fluid and electrolytes."]
+  ],
+  meals: [
+   ["🌅 Breakfast","Idli, sambar and fruit."],
+   ["☀️ Lunch","Rice, dal, vegetables and curd."],
+   ["🌇 Snack","Walnuts and fruit."],
+   ["🌙 Dinner","Chapati, beans and vegetables."]
+  ],
+  tip:"A varied diet, adequate hydration, sleep and regular daily activities all contribute to general wellbeing."
+ }
+};
+
+const goals = [
+ ["balanced","🥗","Balanced Nutrition"],
+ ["skin","✨","Skin Health"],
+ ["hair","💇","Hair Health"],
+ ["energy","⚡","Energy & Activity"],
+ ["digestive","🌱","Digestive Health"],
+ ["wellbeing","🌸","General Wellbeing"]
+];
+
+let selected = "balanced";
+
+const grid = document.getElementById("goalGrid");
+
+goals.forEach(([id,emoji,name]) => {
+ const button = document.createElement("button");
+ button.className = "goal" + (id === selected ? " active" : "");
+ button.innerHTML = `<div class="emoji">${emoji}</div><h3>${name}</h3>`;
+ button.onclick = () => selectGoal(id,button);
+ grid.appendChild(button);
+});
+
+function selectGoal(id,button) {
+ selected = id;
+
+ document.querySelectorAll(".goal").forEach(b => b.classList.remove("active"));
+ button.classList.add("active");
+
+ document.getElementById("results").style.display = "block";
+
+ const data = database[id];
+
+ document.getElementById("resultTitle").textContent = data.title;
+ document.getElementById("resultDescription").textContent = data.description;
+ document.getElementById("tip").textContent = data.tip;
+
+ document.getElementById("search").value = "";
+
+ renderCards();
+
+ document.getElementById("dailyGrid").innerHTML =
+ data.meals.map(m => `
+ <div class="daily-item">
+ <strong>${m[0]}</strong>
+ <p>${m[1]}</p>
+ </div>`).join("");
+
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+
+function renderCards() {
+ const data = database[selected];
+ const search = document.getElementById("search").value.toLowerCase();
+
+ const categories = [
+  ["🍲 Recommended Foods",data.foods],
+  ["🍉 Recommended Fruits",data.fruits],
+  ["🥤 Recommended Drinks",data.drinks]
+ ];
+
+ document.getElementById("cards").innerHTML =
+ categories.map(([heading,items]) => {
+   const filtered = items.filter(item =>
+    item.join(" ").toLowerCase().includes(search)
+   );
+
+   return `
+   <div class="card">
+    <h3>${heading}</h3>
+    ${
+     filtered.length
+     ? filtered.map(item => `
+       <div class="item">
+        <strong>${item[0]}</strong>
+        <small>${item[1]}</small>
+       </div>`).join("")
+     : "<p>No matching suggestions.</p>"
+    }
+   </div>`;
+ }).join("");
+}
+
+// Load default recommendation
+selectGoal("balanced",document.querySelector(".goal"));
+
+</script>
+</body>
+</html>
